@@ -2532,6 +2532,36 @@
     .brand-section .section-title em { color: var(--gold-bright); }
     .brand-section .section-sub { color: var(--cream-warm); }
     .brand-section .section-eyebrow { color: var(--gold-bright); }
+
+    /* --- Marquee (soldan sağa akan tek sıra) --- */
+    .brand-marquee {
+      overflow: hidden;
+      position: relative;
+      margin-top: 40px;
+      padding: 10px 0;
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+      mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    }
+    .brand-marquee-track {
+      display: flex;
+      gap: 22px;
+      width: max-content;
+      animation: brand-marquee-ltr 48s linear infinite;
+      will-change: transform;
+    }
+    @keyframes brand-marquee-ltr {
+      from { transform: translateX(-50%); }
+      to   { transform: translateX(0); }
+    }
+    .brand-marquee:hover .brand-marquee-track { animation-play-state: paused; }
+    @media (prefers-reduced-motion: reduce) {
+      .brand-marquee-track { animation: none; transform: none; }
+    }
+    .brand-marquee .mini-brand-card {
+      flex: 0 0 210px;
+      min-width: 210px;
+    }
+
     .brand-grid {
       display: flex;
       flex-wrap: wrap;
@@ -3152,6 +3182,137 @@
       </div>
     </section>
 
+    <!-- ============ ÇALIŞTIĞIMIZ MARKALAR (soldan sağa marquee) ============ -->
+    <section class="brand-section">
+      <div class="container">
+        <div class="center">
+          <span class="section-eyebrow">Referanslar</span>
+          <h2 class="section-title">Birlikte <em>Büyüdüğümüz</em> Markalar</h2>
+          <p class="section-sub">Satış ekibini sıfırdan kurduğumuz ve 7G Satış Sistemi ile uyguladığımız markalar.</p>
+        </div>
+      </div>
+
+      <div class="brand-marquee" aria-label="Çalıştığımız markalar — otomatik akan şerit">
+        <div class="brand-marquee-track">
+          <!-- 1. set -->
+          <a href="https://www.instagram.com/rehberimsensin/" class="mini-brand-card" target="_blank" rel="noopener noreferrer" aria-label="Rehberim Sensin Instagram profili">
+            <svg class="mini-brand-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            <div class="mini-brand-avatar-wrap"><img class="mini-brand-avatar" src="images/profiles/rehberimsensin.png" alt="Rehberim Sensin" loading="lazy"></div>
+            <div class="mini-brand-handle">@rehberimsensin</div>
+            <div class="mini-brand-name">Rehberim Sensin</div>
+            <div class="mini-brand-followers"><strong>167K</strong> takipçi</div>
+          </a>
+          <a href="https://www.instagram.com/beratkizilel/" class="mini-brand-card" target="_blank" rel="noopener noreferrer" aria-label="Berat Kızılel Instagram profili">
+            <svg class="mini-brand-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            <div class="mini-brand-avatar-wrap"><img class="mini-brand-avatar" src="images/profiles/beratkizilel.png" alt="Berat Kızılel" loading="lazy"></div>
+            <div class="mini-brand-handle">@beratkizilel</div>
+            <div class="mini-brand-name">Berat Kızılel</div>
+            <div class="mini-brand-followers"><strong>3.2K</strong> takipçi</div>
+          </a>
+          <a href="https://www.instagram.com/dcamazonn/" class="mini-brand-card" target="_blank" rel="noopener noreferrer" aria-label="DC Amazon Instagram profili">
+            <svg class="mini-brand-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            <div class="mini-brand-avatar-wrap"><img class="mini-brand-avatar" src="images/profiles/dcamazonn.png" alt="DC Amazon" loading="lazy"></div>
+            <div class="mini-brand-handle">@dcamazonn</div>
+            <div class="mini-brand-name">DC Amazon</div>
+            <div class="mini-brand-followers"><strong>6.9K</strong> takipçi</div>
+          </a>
+          <a href="https://www.instagram.com/selimgecimli/" class="mini-brand-card" target="_blank" rel="noopener noreferrer" aria-label="Selim Geçimli Instagram profili">
+            <svg class="mini-brand-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            <div class="mini-brand-avatar-wrap"><img class="mini-brand-avatar" src="images/profiles/selimgecimli.png" alt="Selim Geçimli" loading="lazy"></div>
+            <div class="mini-brand-handle">@selimgecimli</div>
+            <div class="mini-brand-name">Selim Geçimli</div>
+            <div class="mini-brand-followers"><strong>805K</strong> takipçi</div>
+          </a>
+          <a href="https://www.instagram.com/rehberimsensinakademi/" class="mini-brand-card" target="_blank" rel="noopener noreferrer" aria-label="Rehberim Sensin Akademi Instagram profili">
+            <svg class="mini-brand-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            <div class="mini-brand-avatar-wrap"><img class="mini-brand-avatar" src="images/profiles/rehberimsensinakademi.png" alt="Rehberim Sensin Akademi" loading="lazy"></div>
+            <div class="mini-brand-handle">@rehberimsensinakademi</div>
+            <div class="mini-brand-name">Rehberim Sensin Akademi</div>
+            <div class="mini-brand-followers"><strong>13.2K</strong> takipçi</div>
+          </a>
+          <a href="https://www.instagram.com/sekerlergrup/" class="mini-brand-card" target="_blank" rel="noopener noreferrer" aria-label="Şekerler Grup Instagram profili">
+            <svg class="mini-brand-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            <div class="mini-brand-avatar-wrap"><img class="mini-brand-avatar" src="images/profiles/sekerlergrup.jpg" alt="Şekerler Grup" loading="lazy"></div>
+            <div class="mini-brand-handle">@sekerlergrup</div>
+            <div class="mini-brand-name">Şekerler Grup</div>
+            <div class="mini-brand-followers"><strong>3.5K</strong> takipçi</div>
+          </a>
+          <a href="https://www.instagram.com/mehmetozcan.re/" class="mini-brand-card" target="_blank" rel="noopener noreferrer" aria-label="Mehmet Özcan Instagram profili">
+            <svg class="mini-brand-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            <div class="mini-brand-avatar-wrap"><img class="mini-brand-avatar" src="images/profiles/mehmetozcan-re.jpg" alt="Mehmet Özcan" loading="lazy"></div>
+            <div class="mini-brand-handle">@mehmetozcan.re</div>
+            <div class="mini-brand-name">Mehmet Özcan</div>
+            <div class="mini-brand-followers"><strong>4.3K</strong> takipçi</div>
+          </a>
+          <a href="https://www.instagram.com/atlantikakademitr/" class="mini-brand-card" target="_blank" rel="noopener noreferrer" aria-label="Atlantik Akademi Instagram profili">
+            <svg class="mini-brand-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            <div class="mini-brand-avatar-wrap"><img class="mini-brand-avatar" src="images/profiles/atlantikakademitr.jpg" alt="Atlantik Akademi" loading="lazy"></div>
+            <div class="mini-brand-handle">@atlantikakademitr</div>
+            <div class="mini-brand-name">Atlantik Akademi</div>
+            <div class="mini-brand-followers"><strong>155K</strong> takipçi</div>
+          </a>
+
+          <!-- 2. set (seamless loop için duplicate — aria-hidden) -->
+          <a href="https://www.instagram.com/rehberimsensin/" class="mini-brand-card" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">
+            <svg class="mini-brand-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            <div class="mini-brand-avatar-wrap"><img class="mini-brand-avatar" src="images/profiles/rehberimsensin.png" alt="" loading="lazy"></div>
+            <div class="mini-brand-handle">@rehberimsensin</div>
+            <div class="mini-brand-name">Rehberim Sensin</div>
+            <div class="mini-brand-followers"><strong>167K</strong> takipçi</div>
+          </a>
+          <a href="https://www.instagram.com/beratkizilel/" class="mini-brand-card" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">
+            <svg class="mini-brand-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            <div class="mini-brand-avatar-wrap"><img class="mini-brand-avatar" src="images/profiles/beratkizilel.png" alt="" loading="lazy"></div>
+            <div class="mini-brand-handle">@beratkizilel</div>
+            <div class="mini-brand-name">Berat Kızılel</div>
+            <div class="mini-brand-followers"><strong>3.2K</strong> takipçi</div>
+          </a>
+          <a href="https://www.instagram.com/dcamazonn/" class="mini-brand-card" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">
+            <svg class="mini-brand-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            <div class="mini-brand-avatar-wrap"><img class="mini-brand-avatar" src="images/profiles/dcamazonn.png" alt="" loading="lazy"></div>
+            <div class="mini-brand-handle">@dcamazonn</div>
+            <div class="mini-brand-name">DC Amazon</div>
+            <div class="mini-brand-followers"><strong>6.9K</strong> takipçi</div>
+          </a>
+          <a href="https://www.instagram.com/selimgecimli/" class="mini-brand-card" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">
+            <svg class="mini-brand-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            <div class="mini-brand-avatar-wrap"><img class="mini-brand-avatar" src="images/profiles/selimgecimli.png" alt="" loading="lazy"></div>
+            <div class="mini-brand-handle">@selimgecimli</div>
+            <div class="mini-brand-name">Selim Geçimli</div>
+            <div class="mini-brand-followers"><strong>805K</strong> takipçi</div>
+          </a>
+          <a href="https://www.instagram.com/rehberimsensinakademi/" class="mini-brand-card" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">
+            <svg class="mini-brand-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            <div class="mini-brand-avatar-wrap"><img class="mini-brand-avatar" src="images/profiles/rehberimsensinakademi.png" alt="" loading="lazy"></div>
+            <div class="mini-brand-handle">@rehberimsensinakademi</div>
+            <div class="mini-brand-name">Rehberim Sensin Akademi</div>
+            <div class="mini-brand-followers"><strong>13.2K</strong> takipçi</div>
+          </a>
+          <a href="https://www.instagram.com/sekerlergrup/" class="mini-brand-card" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">
+            <svg class="mini-brand-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            <div class="mini-brand-avatar-wrap"><img class="mini-brand-avatar" src="images/profiles/sekerlergrup.jpg" alt="" loading="lazy"></div>
+            <div class="mini-brand-handle">@sekerlergrup</div>
+            <div class="mini-brand-name">Şekerler Grup</div>
+            <div class="mini-brand-followers"><strong>3.5K</strong> takipçi</div>
+          </a>
+          <a href="https://www.instagram.com/mehmetozcan.re/" class="mini-brand-card" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">
+            <svg class="mini-brand-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            <div class="mini-brand-avatar-wrap"><img class="mini-brand-avatar" src="images/profiles/mehmetozcan-re.jpg" alt="" loading="lazy"></div>
+            <div class="mini-brand-handle">@mehmetozcan.re</div>
+            <div class="mini-brand-name">Mehmet Özcan</div>
+            <div class="mini-brand-followers"><strong>4.3K</strong> takipçi</div>
+          </a>
+          <a href="https://www.instagram.com/atlantikakademitr/" class="mini-brand-card" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">
+            <svg class="mini-brand-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            <div class="mini-brand-avatar-wrap"><img class="mini-brand-avatar" src="images/profiles/atlantikakademitr.jpg" alt="" loading="lazy"></div>
+            <div class="mini-brand-handle">@atlantikakademitr</div>
+            <div class="mini-brand-name">Atlantik Akademi</div>
+            <div class="mini-brand-followers"><strong>155K</strong> takipçi</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ BÖLÜM 3 — PROBLEMİ TANIMA ============ -->
     <section class="problems section-pad">
       <div class="container">
@@ -3562,112 +3723,6 @@
 
         <div class="section-cta">
           <a href="#basvuru" class="cta-primary">Ekibin İçin Başvur</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ BÖLÜM 10.6 — ÇALIŞTIĞIMIZ MARKALAR (brand grid, yanyana) ============ -->
-    <section class="brand-section">
-      <div class="container">
-        <div class="center">
-          <span class="section-eyebrow">Referanslar</span>
-          <h2 class="section-title">Birlikte <em>Büyüdüğümüz</em> Markalar</h2>
-          <p class="section-sub">Çalıştığımız markaların Instagram profillerine göz atın.</p>
-        </div>
-
-        <div class="brand-grid is-scroll">
-
-          <!-- 1. @rehberimsensin -->
-          <a href="https://www.instagram.com/rehberimsensin/" class="brand-card" target="_blank" rel="noopener noreferrer" aria-label="Rehberim Sensin Instagram profili">
-            <svg class="brand-ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-            <div class="brand-avatar-wrap"><img class="brand-avatar" src="images/profiles/rehberimsensin.png" alt="Rehberim Sensin" loading="lazy"></div>
-            <div class="brand-handle">@rehberimsensin</div>
-            <div class="brand-name">Rehberim Sensin</div>
-            <div class="brand-desc">Türkiye'nin En Gelişmiş Öğrenci Koçluğu</div>
-            <div class="brand-followers"><strong>167K</strong> takipçi</div>
-            <div class="brand-testimonial">
-              <div class="brand-quote">Satış sürecimizi Faruk beyle birlikte sisteme bağladıktan sonra kayıtlarımızda ciddi bir artış yakaladık; ekibimiz artık çok daha rahat çalışıyor.</div>
-              <div class="brand-founder">Alihan Solak · Kurucu</div>
-            </div>
-          </a>
-
-          <!-- 2. @beratkizilel -->
-          <a href="https://www.instagram.com/beratkizilel/" class="brand-card" target="_blank" rel="noopener noreferrer" aria-label="Berat Kızılel Instagram profili">
-            <svg class="brand-ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-            <div class="brand-avatar-wrap"><img class="brand-avatar" src="images/profiles/beratkizilel.png" alt="Berat Kızılel" loading="lazy"></div>
-            <div class="brand-handle">@beratkizilel</div>
-            <div class="brand-name">Berat Kızılel</div>
-            <div class="brand-desc">Girişimci · Dijital Pazarlama / Satış Stratejisi</div>
-            <div class="brand-followers"><strong>3.2K</strong> takipçi</div>
-            <div class="brand-testimonial">
-              <div class="brand-quote">Faruk bey klasik bir ajans değil; birlikte kurduğumuz satış akışıyla dönüşüm oranlarımı gözle görülür şekilde yükselttik.</div>
-              <div class="brand-founder">Berat Kızılel · Kurucu</div>
-            </div>
-          </a>
-
-          <!-- 3. @dcamazonn -->
-          <a href="https://www.instagram.com/dcamazonn/" class="brand-card" target="_blank" rel="noopener noreferrer" aria-label="DC Amazon Instagram profili">
-            <svg class="brand-ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-            <div class="brand-avatar-wrap"><img class="brand-avatar" src="images/profiles/dcamazonn.png" alt="DC Amazon" loading="lazy"></div>
-            <div class="brand-handle">@dcamazonn</div>
-            <div class="brand-name">DC Amazon</div>
-            <div class="brand-desc">Amazon Yazılımları · Eğitim Akademisi · 6 Yıllık Tecrübe</div>
-            <div class="brand-followers"><strong>6.9K</strong> takipçi</div>
-            <div class="brand-testimonial">
-              <div class="brand-quote">Faruk bey bize sıfırdan bir satış ekibi kurdu ve her gün satış yapabilir hale getirdi; artık satış departmanımız Faruk beye emanet.</div>
-              <div class="brand-founder">Yavuz &amp; Furkan Karabulut · Kurucular</div>
-            </div>
-          </a>
-
-          <!-- 4. @selimgecimli -->
-          <a href="https://www.instagram.com/selimgecimli/" class="brand-card" target="_blank" rel="noopener noreferrer" aria-label="Selim Geçimli Instagram profili">
-            <svg class="brand-ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-            <div class="brand-avatar-wrap"><img class="brand-avatar" src="images/profiles/selimgecimli.png" alt="Selim Geçimli" loading="lazy"></div>
-            <div class="brand-handle">@selimgecimli</div>
-            <div class="brand-name">Selim Geçimli</div>
-            <div class="brand-desc">Mentör · Yazar · Kendini Savunma ve Saygı Eğitimi</div>
-            <div class="brand-followers"><strong>805K</strong> takipçi</div>
-          </a>
-
-          <!-- 5. @rehberimsensinakademi -->
-          <a href="https://www.instagram.com/rehberimsensinakademi/" class="brand-card" target="_blank" rel="noopener noreferrer" aria-label="Rehberim Sensin Akademi Instagram profili">
-            <svg class="brand-ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-            <div class="brand-avatar-wrap"><img class="brand-avatar" src="images/profiles/rehberimsensinakademi.png" alt="Rehberim Sensin Akademi" loading="lazy"></div>
-            <div class="brand-handle">@rehberimsensinakademi</div>
-            <div class="brand-name">Rehberim Sensin Akademi</div>
-            <div class="brand-desc">Metakognitif Öğrenci Danışmanlığı · PDR & Psikolog Eğitimi</div>
-            <div class="brand-followers"><strong>13.2K</strong> takipçi</div>
-          </a>
-
-          <!-- 6. @sekerlergrup -->
-          <a href="https://www.instagram.com/sekerlergrup/" class="brand-card" target="_blank" rel="noopener noreferrer" aria-label="Şekerler Grup Instagram profili">
-            <svg class="brand-ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-            <div class="brand-avatar-wrap"><img class="brand-avatar" src="images/profiles/sekerlergrup.jpg" alt="Şekerler Grup" loading="lazy"></div>
-            <div class="brand-handle">@sekerlergrup</div>
-            <div class="brand-name">Şekerler Grup</div>
-            <div class="brand-desc">Mustafa Şeker · Kurucu</div>
-          </a>
-
-          <!-- 7. @mehmetozcan.re -->
-          <a href="https://www.instagram.com/mehmetozcan.re/" class="brand-card" target="_blank" rel="noopener noreferrer" aria-label="Mehmet Özcan Instagram profili">
-            <svg class="brand-ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-            <div class="brand-avatar-wrap"><img class="brand-avatar" src="images/profiles/mehmetozcan-re.jpg" alt="Mehmet Özcan" loading="lazy"></div>
-            <div class="brand-handle">@mehmetozcan.re</div>
-            <div class="brand-name">Mehmet Özcan Real Estate</div>
-            <div class="brand-desc">Gayrimenkul Proje Uzmanı · Ankara</div>
-            <div class="brand-followers"><strong>4.3K</strong> takipçi</div>
-          </a>
-
-          <!-- 8. @atlantikakademitr -->
-          <a href="https://www.instagram.com/atlantikakademitr/" class="brand-card" target="_blank" rel="noopener noreferrer" aria-label="Atlantik Akademi Instagram profili">
-            <svg class="brand-ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-            <div class="brand-avatar-wrap"><img class="brand-avatar" src="images/profiles/atlantikakademitr.jpg" alt="Atlantik Akademi" loading="lazy"></div>
-            <div class="brand-handle">@atlantikakademitr</div>
-            <div class="brand-name">Atlantik Akademi</div>
-            <div class="brand-desc">Türkiye'nin En Kapsamlı Öğrenme Akademisi · MYK Sertifikalı</div>
-            <div class="brand-followers"><strong>155K</strong> takipçi</div>
-          </a>
-
         </div>
       </div>
     </section>
