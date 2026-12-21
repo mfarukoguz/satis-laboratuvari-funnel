@@ -148,22 +148,35 @@
       text-transform: uppercase;
     }
     .nav-menu {
-      display: flex;
-      align-items: center;
-      gap: 4px;
+      display: none;
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      min-width: 260px;
+      flex-direction: column;
+      gap: 0;
       list-style: none;
+      padding: 10px;
+      background: var(--cream-light);
+      border: 1px solid rgba(180, 145, 70, 0.2);
+      border-radius: var(--radius-md);
+      box-shadow: 0 16px 32px rgba(42, 36, 25, 0.14);
+      z-index: 50;
     }
+    .nav-menu.is-open { display: flex; }
+    .nav-menu li { border-bottom: 1px solid rgba(42, 36, 25, 0.06); }
+    .nav-menu li:last-child { border-bottom: 0; }
     .nav-menu a {
-      display: inline-block;
-      padding: 10px 14px;
-      font-size: 14px;
+      display: block;
+      padding: 14px 16px;
+      font-size: 15px;
       font-weight: 500;
       color: var(--text);
       border-radius: var(--radius-sm);
       transition: color 0.2s, background 0.2s;
     }
     .nav-menu a:hover { color: var(--gold-deep); background: rgba(180, 145, 70, 0.08); }
-    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .nav-actions { display: flex; align-items: center; gap: 12px; position: relative; }
     .nav-ig {
       display: inline-flex;
       align-items: center;
@@ -192,7 +205,7 @@
     .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 16px 32px rgba(180, 145, 70, 0.35); }
 
     .nav-toggle {
-      display: none;
+      display: inline-flex;
       width: 44px; height: 44px;
       border-radius: var(--radius-sm);
       background: rgba(42, 36, 25, 0.05);
@@ -200,7 +213,9 @@
       cursor: pointer;
       align-items: center;
       justify-content: center;
+      transition: background 0.2s;
     }
+    .nav-toggle:hover { background: rgba(42, 36, 25, 0.10); }
     .nav-toggle span {
       display: block;
       width: 20px; height: 2px;
@@ -2386,28 +2401,9 @@
     }
 
     @media (max-width: 768px) {
-      .nav-menu, .nav-ig { display: none; }
-      .nav-toggle { display: flex; }
+      .nav-ig { display: none; }
       .nav-cta { padding: 10px 16px; font-size: 12px; }
-      .nav-menu.is-open {
-        display: flex;
-        position: absolute;
-        top: 100%; left: 0; right: 0;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        padding: 12px;
-        background: var(--cream-light);
-        border-top: 1px solid rgba(180, 145, 70, 0.2);
-        box-shadow: 0 12px 24px rgba(0,0,0,0.1);
-      }
-      .nav-menu.is-open a {
-        padding: 14px 16px;
-        border-radius: var(--radius-sm);
-        font-size: 15px;
-        border-bottom: 1px solid rgba(42, 36, 25, 0.06);
-      }
-      .nav-menu.is-open a:last-child { border-bottom: 0; }
+      .nav-menu { left: 10px; right: 10px; min-width: 0; }
 
       .section-pad, .section-pad-lg { padding: 70px 0; }
 
@@ -2745,8 +2741,9 @@
       </a>
 
       <ul class="nav-menu" id="navMenu">
-        <li><a href="index.html">Ana Sayfa</a></li>
+        <li><a href="index.html">Ajans Sayfası</a></li>
         <li><a href="satis-egitimleri.html">Satış Eğitimleri</a></li>
+        <li><a href="kurumsal.html">Kurumsal Eğitimler</a></li>
         <li><a href="referanslar.html">Referanslar</a></li>
         <li><a href="kariyer.html">Kariyer</a></li>
       </ul>

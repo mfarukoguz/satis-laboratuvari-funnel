@@ -172,17 +172,64 @@
       text-transform: uppercase;
       margin-top: 2px;
     }
-    .nav-actions { display: flex; align-items: center; gap: 12px; }
-    .nav-link {
-      display: inline-block;
-      padding: 10px 14px;
-      font-size: 14px;
+    .nav-actions { display: flex; align-items: center; gap: 12px; position: relative; }
+    .nav-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      min-width: 260px;
+      flex-direction: column;
+      gap: 0;
+      list-style: none;
+      padding: 10px;
+      background: var(--cream-light);
+      border: 1px solid rgba(180, 145, 70, 0.2);
+      border-radius: var(--radius-md);
+      box-shadow: 0 16px 32px rgba(42, 36, 25, 0.14);
+      z-index: 50;
+    }
+    .nav-menu.is-open { display: flex; }
+    .nav-menu li { border-bottom: 1px solid rgba(42, 36, 25, 0.06); }
+    .nav-menu li:last-child { border-bottom: 0; }
+    .nav-menu a {
+      display: block;
+      padding: 14px 16px;
+      font-size: 15px;
       font-weight: 500;
       color: var(--text);
       border-radius: var(--radius-sm);
       transition: color 0.2s, background 0.2s;
     }
-    .nav-link:hover { color: var(--gold-deep); background: rgba(180, 145, 70, 0.08); }
+    .nav-menu a:hover { color: var(--gold-deep); background: rgba(180, 145, 70, 0.08); }
+    .nav-toggle {
+      display: inline-flex;
+      width: 44px; height: 44px;
+      border-radius: var(--radius-sm);
+      background: rgba(42, 36, 25, 0.05);
+      border: 1px solid rgba(42, 36, 25, 0.10);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    .nav-toggle:hover { background: rgba(42, 36, 25, 0.10); }
+    .nav-toggle span {
+      display: block;
+      width: 20px; height: 2px;
+      background: var(--dark);
+      position: relative;
+    }
+    .nav-toggle span::before,
+    .nav-toggle span::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      width: 20px; height: 2px;
+      background: var(--dark);
+    }
+    .nav-toggle span::before { top: -6px; }
+    .nav-toggle span::after { top: 6px; }
     .nav-ig {
       display: inline-flex;
       align-items: center;
@@ -1518,8 +1565,9 @@
       .logo-mark { font-size: 18px; }
       .logo-sub { font-size: 9px; letter-spacing: 1.5px; }
       .nav-cta { font-size: 11px; padding: 10px 16px; }
-      .nav-link { font-size: 11px; padding: 6px 10px; }
       .nav-actions { gap: 6px; }
+      .nav-ig { display: none; }
+      .nav-menu { left: 10px; right: 10px; min-width: 0; }
       .hero { padding: 60px 0 70px; }
       .stats { grid-template-columns: 1fr; gap: 14px; }
       .grid { grid-template-columns: 1fr; }
@@ -2073,10 +2121,6 @@
         <span class="logo-sub">Faruk Oğuz</span>
       </a>
       <div class="nav-actions">
-        <a href="satis-egitimleri.html" class="nav-link">Satış Eğitimleri</a>
-        <a href="kurumsal.html" class="nav-link">Kurumsal</a>
-        <a href="referanslar.html" class="nav-link">Referanslar</a>
-        <a href="kariyer.html" class="nav-link">Kariyer</a>
         <a href="https://www.instagram.com/mfarukoguz/" class="nav-ig" target="_blank" rel="noopener noreferrer" aria-label="Faruk Oğuz Instagram profili">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
@@ -2085,6 +2129,16 @@
           </svg>
         </a>
         <a href="#randevu" class="nav-cta">Randevu Al</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Menüyü aç" aria-controls="navMenu" aria-expanded="false">
+          <span></span>
+        </button>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html">Ajans Sayfası</a></li>
+          <li><a href="satis-egitimleri.html">Satış Eğitimleri</a></li>
+          <li><a href="kurumsal.html">Kurumsal Eğitimler</a></li>
+          <li><a href="referanslar.html">Referanslar</a></li>
+          <li><a href="kariyer.html">Kariyer</a></li>
+        </ul>
       </div>
     </nav>
   </header>
@@ -2817,6 +2871,30 @@
           ticking = true;
         }
       }, { passive: true });
+    })();
+
+    /* ---------- NAV HAMBURGER TOGGLE ---------- */
+    (function() {
+      const btn = document.getElementById('navToggle');
+      const menu = document.getElementById('navMenu');
+      if (!btn || !menu) return;
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = menu.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', String(open));
+      });
+      menu.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => {
+          menu.classList.remove('is-open');
+          btn.setAttribute('aria-expanded', 'false');
+        });
+      });
+      document.addEventListener('click', (e) => {
+        if (!menu.contains(e.target) && !btn.contains(e.target)) {
+          menu.classList.remove('is-open');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
     })();
 
     /* ---------- SCROLL-TRIGGERED FADE-IN (IntersectionObserver) ---------- */
