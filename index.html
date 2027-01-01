@@ -3240,7 +3240,6 @@
         <a href="kurumsal.html">Kurumsal</a>
         <a href="referanslar.html">Referanslar</a>
         <a href="kariyer.html">Kariyer</a>
-        <a href="https://wa.me/905394931144" target="_blank" rel="noopener">WhatsApp</a>
         <a href="#randevu">Randevu Al</a>
         <a href="#" onclick="event.preventDefault(); openModal('gizlilik')">Gizlilik Politikası</a>
         <a href="#" onclick="event.preventDefault(); openModal('destek')">Destek</a>
@@ -3257,14 +3256,14 @@
   <div class="modal-overlay" id="modal-gizlilik" onclick="closeModalIfBg(event,'gizlilik')">
     <div class="modal">
       <h3>Gizlilik Politikası</h3>
-      <p style="text-align:left">Form aracılığıyla paylaştığınız ad, telefon, sektör ve işletme bilgileri yalnızca randevu planlaması ve iletişim amacıyla kullanılır. Üçüncü taraflarla pazarlama amaçlı paylaşılmaz. Verilerinizin silinmesini istediğinizde WhatsApp üzerinden bize ulaşmanız yeterlidir.</p>
+      <p style="text-align:left">Form aracılığıyla paylaştığınız ad, telefon, sektör ve işletme bilgileri yalnızca randevu planlaması ve iletişim amacıyla kullanılır. Üçüncü taraflarla pazarlama amaçlı paylaşılmaz. Verilerinizin silinmesini istediğinizde iletişim formu üzerinden bize ulaşmanız yeterlidir.</p>
       <button class="modal-close" onclick="closeModal('gizlilik')">Kapat</button>
     </div>
   </div>
   <div class="modal-overlay" id="modal-destek" onclick="closeModalIfBg(event,'destek')">
     <div class="modal">
       <h3>Destek</h3>
-      <p>Sorularınız için bize <strong style="color:var(--gold)">WhatsApp üzerinden</strong> ulaşabilirsiniz.<br/><br/>📞 +90 539 493 11 44</p>
+      <p>Sorularınız için lütfen <a href="#randevu" onclick="closeModal('destek')" style="color:var(--gold); text-decoration:underline">randevu formu</a> üzerinden bize ulaşın — en kısa sürede dönüş yapıyoruz.</p>
       <button class="modal-close" onclick="closeModal('destek')">Kapat</button>
     </div>
   </div>
@@ -3277,9 +3276,6 @@
   </div>
 
   <script>
-    /* ---------- CONFIG ---------- */
-    const WHATSAPP_NUMBER = '905394931144'; // uluslararası format, + yok
-
     /* ---------- HEADER SHRINK (Apple style) ---------- */
     (function() {
       const header = document.querySelector('header');
